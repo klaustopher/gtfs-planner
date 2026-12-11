@@ -40,21 +40,6 @@ type Coordinate struct {
 	Lon float64 `json:"lon"`
 }
 
-// RouteGeometry contains the route info and its path
-type RouteGeometry struct {
-	RouteID        string       `json:"route_id"`
-	RouteShortName string       `json:"route_short_name"`
-	RouteLongName  string       `json:"route_long_name"`
-	RouteColor     string       `json:"route_color"`
-	Coordinates    []Coordinate `json:"coordinates"`
-}
-
-// RoutesData contains all route geometries and stations for display
-type RoutesData struct {
-	Routes   []RouteGeometry `json:"routes"`
-	Stations []Stop          `json:"stations"`
-}
-
 // StopTime represents arrival and departure times at a specific stop along a trip
 type StopTime struct {
 	StopID            string  `json:"stop_id"`

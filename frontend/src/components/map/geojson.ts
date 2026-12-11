@@ -48,25 +48,6 @@ export interface StopsGeoJSON {
   }>
 }
 
-export interface RouteLinesGeoJSON {
-  type: 'FeatureCollection'
-  features: Array<{
-    type: 'Feature'
-    geometry: {
-      type: 'LineString'
-      coordinates: Array<[number, number]>
-    }
-    properties: {
-      route_id: string
-      route_short_name: string
-      route_long_name: string
-      route_color: string
-      line_color: string
-      line_width: number
-    }
-  }>
-}
-
 export function stopsToGeoJSON(stops: models.Stop[]): StopsGeoJSON {
   return {
     type: 'FeatureCollection',
@@ -82,49 +63,6 @@ export function stopsToGeoJSON(stops: models.Stop[]): StopsGeoJSON {
         category: stop.station_category ?? -1,
       },
     })),
-  }
-}
-
-export function routesToGeoJSON(routes: models.RouteGeometry[]): RouteLinesGeoJSON {
-  // Convert routes to format for overlap detection
-  const routesForOverlap: TripForOverlap[] = routes.map((route) => ({
-    id: route.route_id,
-    coordinates: route.coordinates.map((c: models.Coordinate) => [c.lon, c.lat] as [number, number]),
-  }))
-
-  // Detect overlapping routes and get offset indices
-  const offsetIndices = detectOverlaps(routesForOverlap)
-
-  return {
-    type: 'FeatureCollection',
-    features: routes.map((route, index) => {
-      const normalizedColor = normalizeColor(route.route_color)
-      const fallbackColor = FALLBACK_COLORS[index % FALLBACK_COLORS.length]
-      const lineColor = normalizedColor ?? fallbackColor
-
-      // Get original coordinates
-      const originalCoords = route.coordinates.map((c: models.Coordinate) => [c.lon, c.lat] as [number, number])
-
-      // Apply offset based on overlap detection (keeps endpoints at station positions)
-      const offsetIndex = offsetIndices.get(route.route_id) ?? 0
-      const offsetCoords = applyOffset(originalCoords, offsetIndex)
-
-      return {
-        type: 'Feature',
-        geometry: {
-          type: 'LineString',
-          coordinates: offsetCoords,
-        },
-        properties: {
-          route_id: route.route_id,
-          route_short_name: route.route_short_name,
-          route_long_name: route.route_long_name,
-          route_color: lineColor,
-          line_color: lineColor,
-          line_width: LINE_WIDTH,
-        },
-      }
-    }),
   }
 }
 

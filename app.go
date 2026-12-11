@@ -363,14 +363,6 @@ func (a *App) GetStationDetails(stopID string) (*models.StationDetails, error) {
 	return a.db.GetStationDetails(stopID)
 }
 
-// GetRoutesForStation returns route geometries and all stations for routes serving a station
-func (a *App) GetRoutesForStation(stopID string) (*models.RoutesData, error) {
-	if a.db == nil {
-		return nil, fmt.Errorf("database not connected")
-	}
-	return a.db.GetRoutesForStation(stopID)
-}
-
 // SearchStations returns stations that loosely match the provided query text.
 func (a *App) SearchStations(query string, limit int) ([]models.Stop, error) {
 	if a.db == nil {

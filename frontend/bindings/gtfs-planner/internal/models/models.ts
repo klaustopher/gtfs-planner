@@ -175,86 +175,6 @@ export class Route {
 }
 
 /**
- * RouteGeometry contains the route info and its path
- */
-export class RouteGeometry {
-    "route_id": string;
-    "route_short_name": string;
-    "route_long_name": string;
-    "route_color": string;
-    "coordinates": Coordinate[];
-
-    /** Creates a new RouteGeometry instance. */
-    constructor($$source: Partial<RouteGeometry> = {}) {
-        if (!("route_id" in $$source)) {
-            this["route_id"] = "";
-        }
-        if (!("route_short_name" in $$source)) {
-            this["route_short_name"] = "";
-        }
-        if (!("route_long_name" in $$source)) {
-            this["route_long_name"] = "";
-        }
-        if (!("route_color" in $$source)) {
-            this["route_color"] = "";
-        }
-        if (!("coordinates" in $$source)) {
-            this["coordinates"] = [];
-        }
-
-        Object.assign(this, $$source);
-    }
-
-    /**
-     * Creates a new RouteGeometry instance from a string or object.
-     */
-    static createFrom($$source: any = {}): RouteGeometry {
-        const $$createField4_0 = $$createType6;
-        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
-        if ("coordinates" in $$parsedSource) {
-            $$parsedSource["coordinates"] = $$createField4_0($$parsedSource["coordinates"]);
-        }
-        return new RouteGeometry($$parsedSource as Partial<RouteGeometry>);
-    }
-}
-
-/**
- * RoutesData contains all route geometries and stations for display
- */
-export class RoutesData {
-    "routes": RouteGeometry[];
-    "stations": Stop[];
-
-    /** Creates a new RoutesData instance. */
-    constructor($$source: Partial<RoutesData> = {}) {
-        if (!("routes" in $$source)) {
-            this["routes"] = [];
-        }
-        if (!("stations" in $$source)) {
-            this["stations"] = [];
-        }
-
-        Object.assign(this, $$source);
-    }
-
-    /**
-     * Creates a new RoutesData instance from a string or object.
-     */
-    static createFrom($$source: any = {}): RoutesData {
-        const $$createField0_0 = $$createType8;
-        const $$createField1_0 = $$createType10;
-        let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
-        if ("routes" in $$parsedSource) {
-            $$parsedSource["routes"] = $$createField0_0($$parsedSource["routes"]);
-        }
-        if ("stations" in $$parsedSource) {
-            $$parsedSource["stations"] = $$createField1_0($$parsedSource["stations"]);
-        }
-        return new RoutesData($$parsedSource as Partial<RoutesData>);
-    }
-}
-
-/**
  * SavedTripData stores only IDs and times for journey persistence.
  * Station names and route details are fetched from the database on load.
  */
@@ -334,7 +254,7 @@ export class StationDetails {
      * Creates a new StationDetails instance from a string or object.
      */
     static createFrom($$source: any = {}): StationDetails {
-        const $$createField4_0 = $$createType12;
+        const $$createField4_0 = $$createType6;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("routes" in $$parsedSource) {
             $$parsedSource["routes"] = $$createField4_0($$parsedSource["routes"]);
@@ -492,7 +412,7 @@ export class TripDetails {
      * Creates a new TripDetails instance from a string or object.
      */
     static createFrom($$source: any = {}): TripDetails {
-        const $$createField7_0 = $$createType14;
+        const $$createField7_0 = $$createType8;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("stop_times" in $$parsedSource) {
             $$parsedSource["stop_times"] = $$createField7_0($$parsedSource["stop_times"]);
@@ -572,8 +492,8 @@ export class UpcomingTrip {
      * Creates a new UpcomingTrip instance from a string or object.
      */
     static createFrom($$source: any = {}): UpcomingTrip {
-        const $$createField11_0 = $$createType6;
-        const $$createField12_0 = $$createType14;
+        const $$createField11_0 = $$createType10;
+        const $$createField12_0 = $$createType8;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("coordinates" in $$parsedSource) {
             $$parsedSource["coordinates"] = $$createField11_0($$parsedSource["coordinates"]);
@@ -608,8 +528,8 @@ export class UpcomingTripsData {
      * Creates a new UpcomingTripsData instance from a string or object.
      */
     static createFrom($$source: any = {}): UpcomingTripsData {
-        const $$createField0_0 = $$createType16;
-        const $$createField1_0 = $$createType10;
+        const $$createField0_0 = $$createType12;
+        const $$createField1_0 = $$createType14;
         let $$parsedSource = typeof $$source === 'string' ? JSON.parse($$source) : $$source;
         if ("trips" in $$parsedSource) {
             $$parsedSource["trips"] = $$createField0_0($$parsedSource["trips"]);
@@ -627,15 +547,13 @@ const $$createType1 = $Create.Array($$createType0);
 const $$createType2 = MapView.createFrom;
 const $$createType3 = $Create.Nullable($$createType2);
 const $$createType4 = $Create.Array($Create.Any);
-const $$createType5 = Coordinate.createFrom;
+const $$createType5 = Route.createFrom;
 const $$createType6 = $Create.Array($$createType5);
-const $$createType7 = RouteGeometry.createFrom;
+const $$createType7 = StopTime.createFrom;
 const $$createType8 = $Create.Array($$createType7);
-const $$createType9 = Stop.createFrom;
+const $$createType9 = Coordinate.createFrom;
 const $$createType10 = $Create.Array($$createType9);
-const $$createType11 = Route.createFrom;
+const $$createType11 = UpcomingTrip.createFrom;
 const $$createType12 = $Create.Array($$createType11);
-const $$createType13 = StopTime.createFrom;
+const $$createType13 = Stop.createFrom;
 const $$createType14 = $Create.Array($$createType13);
-const $$createType15 = UpcomingTrip.createFrom;
-const $$createType16 = $Create.Array($$createType15);

@@ -9,51 +9,51 @@
 
 -- Berlin area stations for TestGetStops, TestGetStationDetails, TestSearchStations
 -- (52.4-52.6 lat, 13.3-13.5 lon)
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('berlin_parent_1', 'Berlin Hauptbahnhof', 52.525, 13.369, 1, NULL),
-    ('berlin_child_1a', 'Berlin Hauptbahnhof Gleis 1', 52.525, 13.369, 0, 'berlin_parent_1'),
-    ('berlin_parent_2', 'Berlin Alexanderplatz', 52.521, 13.411, 1, NULL),
-    ('berlin_child_2a', 'Berlin Alexanderplatz U2', 52.521, 13.411, 0, 'berlin_parent_2'),
-    ('berlin_parent_3', 'Berlin Friedrichstraße', 52.520, 13.387, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('berlin_parent_1', 'Berlin Hauptbahnhof', 'berlin hauptbahnhof', 52.525, 13.369, 1, NULL, 1),
+    ('berlin_child_1a', 'Berlin Hauptbahnhof Gleis 1', 'berlin hauptbahnhof gleis 1', 52.525, 13.369, 0, 'berlin_parent_1', NULL),
+    ('berlin_parent_2', 'Berlin Alexanderplatz', 'berlin alexanderplatz', 52.521, 13.411, 1, NULL, 1),
+    ('berlin_child_2a', 'Berlin Alexanderplatz U2', 'berlin alexanderplatz u2', 52.521, 13.411, 0, 'berlin_parent_2', NULL),
+    ('berlin_parent_3', 'Berlin Friedrichstraße', 'berlin friedrichstrasse', 52.520, 13.387, 1, NULL, 1);
 
 -- Siegen area stations for TestGetUpcomingTrips (50.8-51.0 lat, 8.0-8.4 lon)
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('siegen_parent_1', 'Siegen Hauptbahnhof', 50.875, 8.015, 1, NULL),
-    ('siegen_child_1a', 'Siegen Hauptbahnhof Gleis 1', 50.875, 8.015, 0, 'siegen_parent_1');
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('siegen_parent_1', 'Siegen Hauptbahnhof', 'siegen hauptbahnhof', 50.875, 8.015, 1, NULL, 3),
+    ('siegen_child_1a', 'Siegen Hauptbahnhof Gleis 1', 'siegen hauptbahnhof gleis 1', 50.875, 8.015, 0, 'siegen_parent_1', NULL);
 
 -- Station for TestCalendarWeekdayFiltering
 -- Station 610626 (Haunstetten, Nord)
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('610626', 'Haunstetten, Nord', 48.333, 10.900, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('610626', 'Haunstetten, Nord', 'haunstetten, nord', 48.333, 10.900, 1, NULL, 2);
 
 -- Station for TestCalendarDateExclusion
 -- Station 32830 (Blumenthal, Schule)
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('32830', 'Blumenthal, Schule', 51.500, 8.200, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('32830', 'Blumenthal, Schule', 'blumenthal, schule', 51.500, 8.200, 1, NULL, 2);
 
 -- Station for TestCalendarDateAddition
 -- Station 278696 (Neustadt (b Coburg))
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('278696', 'Neustadt (b Coburg)', 50.330, 11.120, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('278696', 'Neustadt (b Coburg)', 'neustadt (b coburg)', 50.330, 11.120, 1, NULL, 2);
 
 -- Station for TestOvernightTrips
 -- Station 494889 (Augsburg, Königsplatz)
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('494889', 'Augsburg, Königsplatz', 48.365, 10.895, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('494889', 'Augsburg, Königsplatz', 'augsburg, konigsplatz', 48.365, 10.895, 1, NULL, 3);
 
 -- Station for TestExcludeTripsEndingAtStation
 -- Station 419232 (Siegen ZOB)
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('419232', 'Siegen ZOB', 50.877, 8.019, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('419232', 'Siegen ZOB', 'siegen zob', 50.877, 8.019, 1, NULL, 3);
 
 -- Additional stations needed as trip endpoints
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('end_station_1', 'Endstation Eins', 48.400, 10.950, 1, NULL),
-    ('end_station_2', 'Endstation Zwei', 51.550, 8.250, 1, NULL),
-    ('end_station_3', 'Endstation Drei', 50.380, 11.170, 1, NULL),
-    ('end_station_4', 'Endstation Vier', 48.420, 10.940, 1, NULL),
-    ('start_station_1', 'Startstation Eins', 50.850, 8.000, 1, NULL),
-    ('siegen_upstream', 'Siegen Upstream Station', 50.860, 8.010, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('end_station_1', 'Endstation Eins', 'endstation eins', 48.400, 10.950, 1, NULL, 2),
+    ('end_station_2', 'Endstation Zwei', 'endstation zwei', 51.550, 8.250, 1, NULL, 2),
+    ('end_station_3', 'Endstation Drei', 'endstation drei', 50.380, 11.170, 1, NULL, 2),
+    ('end_station_4', 'Endstation Vier', 'endstation vier', 48.420, 10.940, 1, NULL, 3),
+    ('start_station_1', 'Startstation Eins', 'startstation eins', 50.850, 8.000, 1, NULL, 3),
+    ('siegen_upstream', 'Siegen Upstream Station', 'siegen upstream station', 50.860, 8.010, 1, NULL, 3);
 
 -- ============================================================================
 -- ROUTES
@@ -122,43 +122,43 @@ INSERT INTO calendar_dates (service_id, date, exception_type) VALUES
 -- ============================================================================
 
 -- Trips for Berlin (daily service)
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id, shape_id) VALUES
-    ('trip_berlin_1', 'route_berlin_1', 'service_berlin', 'Oranienburg', 0, 'shape_berlin_1'),
-    ('trip_berlin_2', 'route_berlin_2', 'service_berlin', 'Ruhleben', 1, 'shape_berlin_2');
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('trip_berlin_1', 'route_berlin_1', 'service_berlin', 'Oranienburg'),
+    ('trip_berlin_2', 'route_berlin_2', 'service_berlin', 'Ruhleben');
 
 -- Trips for Siegen (daily service)
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id, shape_id) VALUES
-    ('trip_siegen_1', 'route_siegen_1', 'service_siegen', 'Siegen ZOB', 0, 'shape_siegen_1');
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('trip_siegen_1', 'route_siegen_1', 'service_siegen', 'Siegen ZOB');
 
 -- Trip 1036941 for TestCalendarWeekdayFiltering
 -- Departs from station 610626 at 08:34:00, service 191 (Mon-Fri)
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id) VALUES
-    ('1036941', 'route_191', '191', 'Endstation Eins', 0);
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('1036941', 'route_191', '191', 'Endstation Eins');
 
 -- Trip 154627 for TestCalendarDateExclusion
 -- Departs from station 32830 at 08:27:00, service 101 (Tue, Fri)
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id) VALUES
-    ('154627', 'route_101', '101', 'Endstation Zwei', 0);
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('154627', 'route_101', '101', 'Endstation Zwei');
 
 -- Trip 991667 for TestCalendarDateAddition
 -- Departs from station 278696 at 10:07:00, service 1030 (Thu, Fri + exception Mon 2026-01-05)
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id) VALUES
-    ('991667', 'route_1030', '1030', 'Endstation Drei', 0);
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('991667', 'route_1030', '1030', 'Endstation Drei');
 
 -- Trip 1214020 for TestOvernightTrips
 -- Departs from station 494889 at 24:05:00, service 940 (Sunday)
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id) VALUES
-    ('1214020', 'route_940', '940', 'Endstation Vier', 0);
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('1214020', 'route_940', '940', 'Endstation Vier');
 
 -- Trip 1014198 for TestExcludeTripsEndingAtStation (should be EXCLUDED - ends at 419232)
 -- This trip ENDS at Siegen ZOB
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id) VALUES
-    ('1014198', 'route_sb4', '191', 'Siegen ZOB', 0);
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('1014198', 'route_sb4', '191', 'Siegen ZOB');
 
 -- Trip 1493872 for TestExcludeTripsEndingAtStation (should be INCLUDED - starts at 419232)
 -- This trip STARTS at Siegen ZOB
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id) VALUES
-    ('1493872', 'route_c105', '191', 'Endstation Eins', 0);
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('1493872', 'route_c105', '191', 'Endstation Eins');
 
 -- ============================================================================
 -- STOP_TIMES
@@ -216,37 +216,15 @@ INSERT INTO stop_times (trip_id, arrival_time, departure_time, stop_id, stop_seq
     ('1493872', '10:50:00', '10:50:00', 'end_station_1', 2);
 
 -- ============================================================================
--- SHAPES (Route geometry)
--- ============================================================================
-
--- Simple shape for Berlin S1
-INSERT INTO shapes (shape_id, shape_pt_lat, shape_pt_lon, shape_pt_sequence) VALUES
-    ('shape_berlin_1', 52.525, 13.369, 0),
-    ('shape_berlin_1', 52.523, 13.380, 1),
-    ('shape_berlin_1', 52.521, 13.411, 2);
-
--- Simple shape for Berlin U2
-INSERT INTO shapes (shape_id, shape_pt_lat, shape_pt_lon, shape_pt_sequence) VALUES
-    ('shape_berlin_2', 52.521, 13.411, 0),
-    ('shape_berlin_2', 52.523, 13.390, 1),
-    ('shape_berlin_2', 52.525, 13.369, 2);
-
--- Simple shape for Siegen bus
-INSERT INTO shapes (shape_id, shape_pt_lat, shape_pt_lon, shape_pt_sequence) VALUES
-    ('shape_siegen_1', 50.875, 8.015, 0),
-    ('shape_siegen_1', 50.876, 8.017, 1),
-    ('shape_siegen_1', 50.877, 8.019, 2);
-
--- ============================================================================
 -- MIDNIGHT BOUNDARY TEST DATA
 -- ============================================================================
 -- Test data to validate that trip loading works correctly across day boundaries
 
 -- Station for midnight boundary tests
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('midnight_test', 'Midnight Test Station', 50.500, 8.500, 1, NULL),
-    ('midnight_end_1', 'Midnight End Station 1', 50.550, 8.550, 1, NULL),
-    ('midnight_end_2', 'Midnight End Station 2', 50.560, 8.560, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('midnight_test', 'Midnight Test Station', 'midnight test station', 50.500, 8.500, 1, NULL, 3),
+    ('midnight_end_1', 'Midnight End Station 1', 'midnight end station 1', 50.550, 8.550, 1, NULL, 3),
+    ('midnight_end_2', 'Midnight End Station 2', 'midnight end station 2', 50.560, 8.560, 1, NULL, 3);
 
 -- Route for midnight boundary tests
 INSERT INTO routes (route_id, route_short_name, route_long_name, route_type, route_color) VALUES
@@ -257,22 +235,22 @@ INSERT INTO calendar (service_id, monday, tuesday, wednesday, thursday, friday, 
     ('service_midnight', 1, 1, 1, 1, 1, 1, 1, '20260101', '20260110');
 
 -- Trips with various times around midnight
-INSERT INTO trips (trip_id, route_id, service_id, trip_headsign, direction_id) VALUES
-    ('trip_2300', 'route_midnight', 'service_midnight', 'Late Night Trip 23:00', 0),
-    ('trip_2330', 'route_midnight', 'service_midnight', 'Late Night Trip 23:30', 0),
-    ('trip_2350', 'route_midnight', 'service_midnight', 'Late Night Trip 23:50', 0),
-    ('trip_2355', 'route_midnight', 'service_midnight', 'Late Night Trip 23:55', 0),
-    ('trip_2400', 'route_midnight', 'service_midnight', 'Overnight Trip 24:00', 0),
-    ('trip_2430', 'route_midnight', 'service_midnight', 'Overnight Trip 24:30', 0),
-    ('trip_2500', 'route_midnight', 'service_midnight', 'Overnight Trip 25:00', 0),
-    ('trip_2530', 'route_midnight', 'service_midnight', 'Overnight Trip 25:30', 0),
-    ('trip_2600', 'route_midnight', 'service_midnight', 'Overnight Trip 26:00', 0),
-    ('trip_0000', 'route_midnight', 'service_midnight', 'Midnight Trip 00:00', 0),
-    ('trip_0030', 'route_midnight', 'service_midnight', 'Early Morning Trip 00:30', 0),
-    ('trip_0100', 'route_midnight', 'service_midnight', 'Early Morning Trip 01:00', 0),
-    ('trip_0130', 'route_midnight', 'service_midnight', 'Early Morning Trip 01:30', 0),
-    ('trip_0200', 'route_midnight', 'service_midnight', 'Early Morning Trip 02:00', 0),
-    ('trip_0600', 'route_midnight', 'service_midnight', 'Morning Trip 06:00', 0);
+INSERT INTO trips (trip_id, route_id, service_id, trip_headsign) VALUES
+    ('trip_2300', 'route_midnight', 'service_midnight', 'Late Night Trip 23:00'),
+    ('trip_2330', 'route_midnight', 'service_midnight', 'Late Night Trip 23:30'),
+    ('trip_2350', 'route_midnight', 'service_midnight', 'Late Night Trip 23:50'),
+    ('trip_2355', 'route_midnight', 'service_midnight', 'Late Night Trip 23:55'),
+    ('trip_2400', 'route_midnight', 'service_midnight', 'Overnight Trip 24:00'),
+    ('trip_2430', 'route_midnight', 'service_midnight', 'Overnight Trip 24:30'),
+    ('trip_2500', 'route_midnight', 'service_midnight', 'Overnight Trip 25:00'),
+    ('trip_2530', 'route_midnight', 'service_midnight', 'Overnight Trip 25:30'),
+    ('trip_2600', 'route_midnight', 'service_midnight', 'Overnight Trip 26:00'),
+    ('trip_0000', 'route_midnight', 'service_midnight', 'Midnight Trip 00:00'),
+    ('trip_0030', 'route_midnight', 'service_midnight', 'Early Morning Trip 00:30'),
+    ('trip_0100', 'route_midnight', 'service_midnight', 'Early Morning Trip 01:00'),
+    ('trip_0130', 'route_midnight', 'service_midnight', 'Early Morning Trip 01:30'),
+    ('trip_0200', 'route_midnight', 'service_midnight', 'Early Morning Trip 02:00'),
+    ('trip_0600', 'route_midnight', 'service_midnight', 'Morning Trip 06:00');
 
 -- Stop times for all midnight boundary trips
 INSERT INTO stop_times (trip_id, arrival_time, departure_time, stop_id, stop_sequence) VALUES

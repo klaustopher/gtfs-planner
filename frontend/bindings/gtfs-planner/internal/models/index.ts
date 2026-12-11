@@ -6,8 +6,6 @@ export {
     JourneyData,
     MapView,
     Route,
-    RouteGeometry,
-    RoutesData,
     SavedTripData,
     StationDetails,
     Stop,
