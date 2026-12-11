@@ -14,6 +14,7 @@ import { useConfirm } from './hooks/useConfirm'
 import { useTranslation } from 'react-i18next'
 import { ALL_TRANSPORT_TYPES, sortTransportCategories } from './utils/transportType'
 import { normalizeColor, FALLBACK_COLORS } from './components/map/geojson'
+import { formatDateForInput, formatTimeForInput, combineToISO8601, addMinutesToDateTime } from './utils/time'
 import './App.css'
 
 const SIDEBAR_MIN_WIDTH = 280
@@ -40,36 +41,6 @@ export interface SavedTrip {
   endStationId: string
   endStationName: string
   arrivalDateTime: string // ISO 8601 format
-}
-
-// Helper to format date for input[type="date"] (YYYY-MM-DD)
-function formatDateForInput(date: Date): string {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
-// Helper to format time for input[type="time"] (HH:MM)
-function formatTimeForInput(date: Date): string {
-  const hours = String(date.getHours()).padStart(2, '0')
-  const minutes = String(date.getMinutes()).padStart(2, '0')
-  return `${hours}:${minutes}`
-}
-
-// Combine date and time inputs into ISO 8601 datetime string
-function combineToISO8601(date: string, time: string): string {
-  return `${date}T${time}:00`
-}
-
-// Add minutes to an ISO 8601 datetime and return updated date and time
-function addMinutesToDateTime(isoDateTime: string, minutes: number): { date: string; time: string } {
-  const d = new Date(isoDateTime)
-  d.setMinutes(d.getMinutes() + minutes)
-  return {
-    date: formatDateForInput(d),
-    time: formatTimeForInput(d),
-  }
 }
 
 interface LoadedNearbyStations {
@@ -164,7 +135,7 @@ function App() {
   // Modal state for trip details
   const [tripModalData, setTripModalData] = useState<{
     trip: models.UpcomingTrip
-    tripIndex: number
+    tripColor: string
   } | null>(null)
 
   // GTFS Setup Modal state
@@ -373,8 +344,8 @@ function App() {
   }, [savedTrips, settings.connectionTimeMinutes])
 
   // Handler to open trip detail modal
-  const handleTripClick = useCallback((trip: models.UpcomingTrip, tripIndex: number) => {
-    setTripModalData({ trip, tripIndex })
+  const handleTripClick = useCallback((trip: models.UpcomingTrip, tripColor: string) => {
+    setTripModalData({ trip, tripColor })
   }, [])
 
   // Handler to close trip detail modal
@@ -386,7 +357,6 @@ function App() {
   // This adds the trip to saved list, sets destination as selected station, and advances time
   const handleTripSelection = useCallback(async (
     trip: models.UpcomingTrip,
-    tripIndex: number,
     displayColor: string,
     destinationStopId: string,
     destinationStopName: string,
@@ -875,7 +845,7 @@ function App() {
       {tripModalData && selectedStation && (
         <TripDetailModal
           trip={tripModalData.trip}
-          tripIndex={tripModalData.tripIndex}
+          tripColor={tripModalData.tripColor}
           serviceDate={tripModalData.trip.service_date || selectedDate.replace(/-/g, '')}
           onClose={closeTripModal}
           onTripSelection={handleTripSelection}

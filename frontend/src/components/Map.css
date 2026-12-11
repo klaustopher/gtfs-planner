@@ -287,12 +287,17 @@
   display: none;
 }
 
-/* Geolocation button */
-.map-locate-button {
+.map-corner-buttons {
   position: absolute;
   bottom: 40px;
   right: var(--space-sm);
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.map-icon-button {
   width: 29px;
   height: 29px;
   border: none;
@@ -308,16 +313,20 @@
   transition: var(--transition-fast);
 }
 
-.map-locate-button svg {
+.map-icon-button svg {
   color: var(--color-text-primary);
 }
 
-.map-locate-button:hover:not(:disabled) {
+.map-icon-button--active svg {
+  color: var(--color-accent-primary);
+}
+
+.map-icon-button:hover:not(:disabled) {
   background: var(--color-bg-hover);
   box-shadow: var(--shadow-button-hover);
 }
 
-.map-locate-button:disabled {
+.map-icon-button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
 }

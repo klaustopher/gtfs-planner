@@ -1,16 +1,18 @@
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowLeft, faRightToBracket } from '@fortawesome/free-solid-svg-icons'
 import * as models from '../../bindings/gtfs-planner/internal/models'
 import { formatTimeDisplay } from '../utils/time'
 import TripListItem from './TripListItem'
+import { tripColors } from './map/geojson'
 
 interface StationDeparturesCardProps {
   selectedStation: models.StationDetails | null
   savedTripsCount: number
   tripsData: models.UpcomingTripsData | null
   isLoadingTrips: boolean
-  onTripClick: (trip: models.UpcomingTrip, tripIndex: number) => void
+  onTripClick: (trip: models.UpcomingTrip, tripColor: string) => void
   timeLocale: string
   nearbyStations: models.Stop[]
   selectedNearbyStationIds: Set<string>
@@ -41,6 +43,7 @@ export default function StationDeparturesCard({
   currentArrivalDateTime,
 }: StationDeparturesCardProps) {
   const { t } = useTranslation()
+  const colors = useMemo(() => tripColors(tripsData?.trips ?? []), [tripsData])
   const stepBackLabel = savedTripsCount > 0
     ? t('stationSection.stepBack')
     : t('stationSection.clearStation')
@@ -109,6 +112,7 @@ export default function StationDeparturesCard({
                     key={`${trip.trip_id}-${trip.departure_datetime}-${index}`}
                     trip={trip}
                     index={index}
+                    tripColor={colors.get(trip.trip_id)!}
                     selectedStation={selectedStation}
                     onTripClick={onTripClick}
                     timeLocale={timeLocale}

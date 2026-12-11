@@ -208,6 +208,7 @@
       "prompt": "Which connection?"
     },
     "locateButton": "Show my location",
+    "onwardPreviewToggle": "Show onward connections when hovering a station",
     "loading": {
       "stops": "Loading stops",
       "stationDetails": "Loading station details",

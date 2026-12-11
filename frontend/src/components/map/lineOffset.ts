@@ -17,9 +17,6 @@ function segmentKey(c1: Coord, c2: Coord): string {
   return `${a[0].toFixed(6)},${a[1].toFixed(6)}|${b[0].toFixed(6)},${b[1].toFixed(6)}`
 }
 
-/**
- * Extracts all segments from a coordinate array.
- */
 function getSegments(coords: Coord[]): Set<string> {
   const segments = new Set<string>()
   for (let i = 0; i < coords.length - 1; i++) {
@@ -44,12 +41,9 @@ export function detectOverlaps(trips: TripForOverlap[]): Map<string, number> {
 
   // Build segment -> trip mapping
   const segmentToTrips = new Map<string, Set<string>>()
-  const tripSegments = new Map<string, Set<string>>()
 
   for (const trip of trips) {
-    const segments = getSegments(trip.coordinates)
-    tripSegments.set(trip.id, segments)
-    for (const seg of segments) {
+    for (const seg of getSegments(trip.coordinates)) {
       if (!segmentToTrips.has(seg)) {
         segmentToTrips.set(seg, new Set())
       }
@@ -121,6 +115,65 @@ export function detectOverlaps(trips: TripForOverlap[]): Map<string, number> {
   }
 
   return offsets
+}
+
+export interface OffsetRun {
+  coordinates: Coord[]
+  // Offset in line slots, relative to the drawing direction; 0 sits on the stations.
+  slot: number
+}
+
+interface Bundle {
+  members: number[]
+  forward: string
+}
+
+function directedKey(from: Coord, to: Coord): string {
+  return `${from}>${to}`
+}
+
+/**
+ * Splits each line (a list of polylines) into runs of constant offset slot. The lines
+ * on a station-to-station segment form a bundle centered on the true path, so a line
+ * running alone sits on the stations. Within a bundle lines are ordered by index.
+ * line-offset is relative to the drawing direction, so a line running against the
+ * direction the bundle was first drawn in gets its slot mirrored.
+ */
+export function bundleOffsets(lines: Coord[][][]): OffsetRun[][] {
+  const bundles = new Map<string, Bundle>()
+  lines.forEach((polylines, index) => {
+    for (const coords of polylines) {
+      for (let i = 0; i < coords.length - 1; i++) {
+        const key = segmentKey(coords[i], coords[i + 1])
+        const bundle = bundles.get(key)
+        if (!bundle) {
+          bundles.set(key, { members: [index], forward: directedKey(coords[i], coords[i + 1]) })
+        } else if (!bundle.members.includes(index)) {
+          bundle.members.push(index)
+        }
+      }
+    }
+  })
+
+  return lines.map((polylines, index) => {
+    const runs: OffsetRun[] = []
+    for (const coords of polylines) {
+      let run: OffsetRun | null = null
+      for (let i = 0; i < coords.length - 1; i++) {
+        const bundle = bundles.get(segmentKey(coords[i], coords[i + 1]))!
+        const centered = bundle.members.indexOf(index) - (bundle.members.length - 1) / 2
+        const sameDirection = bundle.forward === directedKey(coords[i], coords[i + 1])
+        const slot = sameDirection || centered === 0 ? centered : -centered
+        if (run && run.slot === slot) {
+          run.coordinates.push(coords[i + 1])
+        } else {
+          run = { coordinates: [coords[i], coords[i + 1]], slot }
+          runs.push(run)
+        }
+      }
+    }
+    return runs
+  })
 }
 
 /**

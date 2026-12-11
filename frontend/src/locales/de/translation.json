@@ -208,6 +208,7 @@
       "prompt": "Mit welcher Verbindung?"
     },
     "locateButton": "Meinen Standort anzeigen",
+    "onwardPreviewToggle": "Anschlüsse beim Überfahren einer Haltestelle anzeigen",
     "loading": {
       "stops": "Haltestellen werden geladen",
       "stationDetails": "Haltestellendetails werden geladen",

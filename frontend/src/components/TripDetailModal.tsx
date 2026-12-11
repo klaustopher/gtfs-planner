@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import * as models from '../../bindings/gtfs-planner/internal/models'
 import { GetTripDetails } from '../../bindings/gtfs-planner/app'
-import { normalizeColor, FALLBACK_COLORS } from './map/geojson'
 import { getTransportTypeLabel } from '../utils/transportType'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -10,12 +9,11 @@ import './TripDetailModal.css'
 
 interface TripDetailModalProps {
   trip: models.UpcomingTrip
-  tripIndex: number
+  tripColor: string
   serviceDate: string // YYYYMMDD format
   onClose: () => void
   onTripSelection: (
     trip: models.UpcomingTrip,
-    tripIndex: number,
     displayColor: string,
     destinationStopId: string,
     destinationStopName: string,
@@ -37,7 +35,7 @@ function formatTimeDisplay(isoDateTime: string, locale: string): string {
 
 export default function TripDetailModal({
   trip,
-  tripIndex,
+  tripColor,
   serviceDate,
   onClose,
   onTripSelection,
@@ -47,9 +45,6 @@ export default function TripDetailModal({
   const resolvedLanguage = i18n.language || i18n.resolvedLanguage || 'en'
   const selectedStopRef = useRef<HTMLDivElement>(null)
   const stopsContainerRef = useRef<HTMLDivElement>(null)
-
-  const normalizedColor = normalizeColor(trip.route_color)
-  const tripColor = normalizedColor ?? FALLBACK_COLORS[tripIndex % FALLBACK_COLORS.length]
 
   const detailsKey = `${trip.trip_id}:${serviceDate}`
 
@@ -167,7 +162,7 @@ export default function TripDetailModal({
 
               const handleStopClick = () => {
                 if (isClickable) {
-                  onTripSelection(trip, tripIndex, tripColor, stopTime.stop_id, stopTime.stop_name, stopTime.arrival_datetime)
+                  onTripSelection(trip, tripColor,stopTime.stop_id, stopTime.stop_name, stopTime.arrival_datetime)
                   onClose()
                 }
               }

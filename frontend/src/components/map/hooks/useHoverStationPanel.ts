@@ -8,7 +8,6 @@ interface UseHoverStationPanelOptions {
   tripsData?: models.UpcomingTripsData | null
   onTripSelection?: (
     trip: models.UpcomingTrip,
-    tripIndex: number,
     displayColor: string,
     destinationStopId: string,
     destinationStopName: string,
@@ -69,7 +68,6 @@ export function useHoverStationPanel({
   const handleHoverTripSelect = useCallback(
     (
       trip: models.UpcomingTrip,
-      tripIndex: number,
       displayColor: string,
       destinationStopId: string,
       destinationStopName: string,
@@ -77,7 +75,7 @@ export function useHoverStationPanel({
     ) => {
       setPanelStation(null)
       if (onTripSelection) {
-        onTripSelection(trip, tripIndex, displayColor, destinationStopId, destinationStopName, arrivalTime)
+        onTripSelection(trip, displayColor, destinationStopId, destinationStopName, arrivalTime)
       }
     },
     [onTripSelection]

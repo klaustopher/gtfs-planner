@@ -8,7 +8,6 @@ interface StationHoverOverlayProps {
   isViewingMode: boolean
   onTripSelect: (
     trip: models.UpcomingTrip,
-    tripIndex: number,
     displayColor: string,
     destinationStopId: string,
     destinationStopName: string,

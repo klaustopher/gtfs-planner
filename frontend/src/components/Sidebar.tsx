@@ -20,7 +20,7 @@ interface SidebarProps {
   isLoadingTrips: boolean
   savedTrips: SavedTrip[]
   onRemoveSavedTrip: (tripId: string) => void
-  onTripClick: (trip: models.UpcomingTrip, tripIndex: number) => void
+  onTripClick: (trip: models.UpcomingTrip, tripColor: string) => void
   hasUnsavedChanges: boolean
   currentFilePath: string | null
   onSaveJourney: () => void

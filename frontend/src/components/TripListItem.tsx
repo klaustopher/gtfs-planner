@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import * as models from '../../bindings/gtfs-planner/internal/models'
-import { getTripColor } from './map/geojson'
 import { getTransportTypeLabel, getTransportTypeIcon } from '../utils/transportType'
 import { formatTimeDisplay } from '../utils/time'
 import { getContrastTextColor } from '../utils/colorContrast'
@@ -9,8 +8,9 @@ import { getContrastTextColor } from '../utils/colorContrast'
 interface TripListItemProps {
   trip: models.UpcomingTrip
   index: number
+  tripColor: string
   selectedStation: models.StationDetails | null
-  onTripClick: (trip: models.UpcomingTrip, tripIndex: number) => void
+  onTripClick: (trip: models.UpcomingTrip, tripColor: string) => void
   timeLocale: string
   selectedDateTime: string
   // ISO arrival time at this station (last booked leg); enables the layover badge.
@@ -20,6 +20,7 @@ interface TripListItemProps {
 export default function TripListItem({
   trip,
   index,
+  tripColor,
   selectedStation,
   onTripClick,
   timeLocale,
@@ -27,7 +28,6 @@ export default function TripListItem({
   currentArrivalDateTime,
 }: TripListItemProps) {
   const { t } = useTranslation()
-  const tripColor = getTripColor(trip, index)
   const isNearbyTrip = selectedStation && trip.start_station_id !== selectedStation.stop_id
 
   // Layover/buffer: minutes between arriving at this station and this departure.
@@ -52,7 +52,7 @@ export default function TripListItem({
       className="trip-item"
       data-trip-index={index}
       style={{ borderLeftColor: tripColor }}
-      onClick={() => onTripClick(trip, index)}
+      onClick={() => onTripClick(trip, tripColor)}
       aria-label={isNearbyTrip ? t('stationSection.nearbyStationAria') : undefined}
     >
       <span className="trip-time">{formatTimeDisplay(trip.departure_datetime, timeLocale)}</span>

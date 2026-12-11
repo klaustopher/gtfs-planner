@@ -5,6 +5,7 @@ const STORAGE_KEY = 'gtfs-planner-settings'
 
 const DEFAULT_SETTINGS: Settings = {
   connectionTimeMinutes: 5,
+  showOnwardPreview: true,
 }
 
 export function SettingsProvider({ children }: { children: ReactNode }) {

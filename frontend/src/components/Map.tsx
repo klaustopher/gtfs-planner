@@ -10,7 +10,7 @@ import './map/maplibreWorker'
 import { GetStationDetails } from '../../bindings/gtfs-planner/app'
 import * as models from '../../bindings/gtfs-planner/internal/models'
 import { useStops, Bounds } from './map/useStops'
-import { stopsToGeoJSON, tripsToGeoJSON, journeyLegsToGeoJSON, walkingConnectionsToGeoJSON } from './map/geojson'
+import { stopsToGeoJSON, tripsToGeoJSON, tripColors, journeyLegsToGeoJSON, walkingConnectionsToGeoJSON } from './map/geojson'
 import type { JourneyViewData } from '../hooks/useJourneyView'
 import JourneyMarkerPopover from './map/JourneyMarkerPopover'
 import { SavedTrip } from '../App'
@@ -23,10 +23,12 @@ import TransportFilterDropdown from './map/TransportFilterDropdown'
 import { useFitBounds } from './map/hooks/useFitBounds'
 import { STATION_MARKER_ICONS, stationCategoryIconExpression } from './map/markerIcons'
 import { useHoverStationPanel } from './map/hooks/useHoverStationPanel'
+import { useOnwardTripsPreview } from './map/hooks/useOnwardTripsPreview'
 import { useDefaultMapLocation, FALLBACK_LOCATION } from '../hooks/useDefaultMapLocation'
 import type { MapLocation } from '../hooks/useDefaultMapLocation'
+import { useSettings } from '../hooks/useSettings'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faLocationCrosshairs, faSpinner } from '@fortawesome/free-solid-svg-icons'
+import { faLocationCrosshairs, faRoute, faSpinner } from '@fortawesome/free-solid-svg-icons'
 import './Map.css'
 
 export interface MapViewState {
@@ -51,7 +53,6 @@ interface MapProps {
   onTimeChange: (time: string) => void
   onTripSelection?: (
     trip: models.UpcomingTrip,
-    tripIndex: number,
     displayColor: string,
     destinationStopId: string,
     destinationStopName: string,
@@ -155,6 +156,7 @@ export default function Map({
 }: MapProps) {
   const { t } = useTranslation()
   const { fetchLocation, isLoading: isLoadingLocation } = useDefaultMapLocation()
+  const { settings, updateSettings } = useSettings()
 
   // Derived values
   const isInitialMode = planningMode === 'initial' && !hasJourney
@@ -302,7 +304,8 @@ export default function Map({
 
   // Trips are already filtered by backend based on selectedTransportTypes
   const tripLinesGeojsonData = useMemo(() => {
-    return tripsToGeoJSON(tripsData?.trips ?? [])
+    const trips = tripsData?.trips ?? []
+    return tripsToGeoJSON(trips, tripColors(trips))
   }, [tripsData])
   const journeyLegsGeojsonData = useMemo(
     () => journeyLegsToGeoJSON(journeyViewData?.legs ?? []),
@@ -442,6 +445,33 @@ export default function Map({
     tripsData,
     onTripSelection,
   })
+
+  const { onwardTrips, hoverStop } = useOnwardTripsPreview({
+    trips: tripsData?.trips,
+    selectedStationId: selectedStation?.stop_id,
+    selectedTransportTypes,
+    enabled: settings.showOnwardPreview && !isViewingMode,
+  })
+
+  // Current trips go first so they keep their colors; an onward trip continuing one of
+  // their lines in the same direction joins its group and shares its color.
+  const onwardTripLinesGeojsonData = useMemo(
+    () => tripsToGeoJSON(onwardTrips, tripColors([...(tripsData?.trips ?? []), ...onwardTrips])),
+    [onwardTrips, tripsData]
+  )
+
+  const handleStopMouseEnter = useCallback(
+    (evt: MapLayerMouseEvent) => {
+      handleMapMouseEnter(evt)
+      hoverStop(evt.features?.[0]?.properties?.stop_id ?? null)
+    },
+    [handleMapMouseEnter, hoverStop]
+  )
+
+  const handleStopMouseLeave = useCallback(() => {
+    handleMapMouseLeave()
+    hoverStop(null)
+  }, [handleMapMouseLeave, hoverStop])
 
   const handleClick = useCallback(
     (evt: MapLayerMouseEvent) => {
@@ -603,8 +633,8 @@ export default function Map({
         onLoad={handleLoad}
         onMove={handleMove}
         onClick={handleClick}
-        onMouseEnter={handleMapMouseEnter}
-        onMouseLeave={handleMapMouseLeave}
+        onMouseEnter={handleStopMouseEnter}
+        onMouseLeave={handleStopMouseLeave}
         interactiveLayerIds={['stops-layer']}
         cursor={isLoadingStation ? 'wait' : isHoveringStation ? 'pointer' : 'auto'}
         style={{ width: '100%', height: '100%' }}
@@ -624,7 +654,16 @@ export default function Map({
         )}
 
         {tripsData && !isViewingMode && (
-          <TripLayers data={tripLinesGeojsonData} lineOpacity={ROUTE_LINE_OPACITY} />
+          <TripLayers id="trip-lines" data={tripLinesGeojsonData} lineOpacity={ROUTE_LINE_OPACITY} />
+        )}
+
+        {onwardTrips.length > 0 && (
+          <TripLayers
+            id="onward-trip-lines"
+            data={onwardTripLinesGeojsonData}
+            lineOpacity={ROUTE_LINE_OPACITY}
+            dashed
+          />
         )}
 
         {isViewingMode && journeyViewData && (
@@ -714,16 +753,26 @@ export default function Map({
         ))}
       </MapGL>
 
-      {/* Geolocation button */}
-      <button
-        className="map-locate-button"
-        onClick={handleLocateClick}
-        disabled={isLoadingLocation}
-        title={t('map.locateButton')}
-        aria-label={t('map.locateButton')}
-      >
-        <FontAwesomeIcon icon={faLocationCrosshairs} spin={isLoadingLocation} />
-      </button>
+      <div className="map-corner-buttons">
+        <button
+          className={`map-icon-button${settings.showOnwardPreview ? ' map-icon-button--active' : ''}`}
+          onClick={() => updateSettings({ showOnwardPreview: !settings.showOnwardPreview })}
+          aria-pressed={settings.showOnwardPreview}
+          title={t('map.onwardPreviewToggle')}
+          aria-label={t('map.onwardPreviewToggle')}
+        >
+          <FontAwesomeIcon icon={faRoute} />
+        </button>
+        <button
+          className="map-icon-button"
+          onClick={handleLocateClick}
+          disabled={isLoadingLocation}
+          title={t('map.locateButton')}
+          aria-label={t('map.locateButton')}
+        >
+          <FontAwesomeIcon icon={faLocationCrosshairs} spin={isLoadingLocation} />
+        </button>
+      </div>
 
       {/* Hover panel for trip selection - hidden in journey view mode */}
       <StationHoverOverlay

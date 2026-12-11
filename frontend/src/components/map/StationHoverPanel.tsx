@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import * as models from '../../../bindings/gtfs-planner/internal/models'
-import { getTripColor } from './geojson'
+import { tripColors } from './geojson'
 import { getTransportTypeIcon } from '../../utils/transportType'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -21,7 +21,6 @@ interface StationHoverPanelProps {
   trips: models.UpcomingTrip[]
   onTripSelect: (
     trip: models.UpcomingTrip,
-    tripIndex: number,
     displayColor: string,
     destinationStopId: string,
     destinationStopName: string,
@@ -32,7 +31,7 @@ interface StationHoverPanelProps {
 
 interface TripToStation {
   trip: models.UpcomingTrip
-  tripIndex: number
+  tripColor: string
   arrivalDateTime: string
 }
 
@@ -50,14 +49,15 @@ export default function StationHoverPanel({
   // Find trips that pass through this station and get their arrival datetimes
   const tripsToStation = useMemo(() => {
     const result: TripToStation[] = []
+    const colors = tripColors(trips)
 
-    trips.forEach((trip, tripIndex) => {
+    trips.forEach((trip) => {
       // Look for this stop in the trip's stop times
       const stopTime = trip.stop_times.find(st => st.stop_id === stopId)
       if (stopTime) {
         result.push({
           trip,
-          tripIndex,
+          tripColor: colors.get(trip.trip_id)!,
           arrivalDateTime: stopTime.arrival_datetime || stopTime.departure_datetime,
         })
       }
@@ -96,13 +96,12 @@ export default function StationHoverPanel({
       </div>
       <div className="station-hover-panel__prompt">{t('map.hoverPanel.prompt')}</div>
       <div className="station-hover-panel__trips">
-        {tripsToStation.map(({ trip, tripIndex, arrivalDateTime }) => {
-          const tripColor = getTripColor(trip, tripIndex)
+        {tripsToStation.map(({ trip, tripColor, arrivalDateTime }) => {
           return (
             <button
               key={`${trip.trip_id}-${stopId}`}
               className="station-hover-panel__trip-btn"
-              onClick={() => onTripSelect(trip, tripIndex, tripColor, stopId, stopName, arrivalDateTime)}
+              onClick={() => onTripSelect(trip, tripColor, stopId, stopName, arrivalDateTime)}
             >
               <span
                 className="station-hover-panel__badge"
