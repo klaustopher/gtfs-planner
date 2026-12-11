@@ -220,7 +220,7 @@ jobs:
           if [ ! -s notes.md ]; then echo "No CHANGELOG.md section for $VERSION" >&2; exit 1; fi
           echo "--- release notes ---"; cat notes.md
       - name: Create draft release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         with:
           files: dist/**
           draft: true
