@@ -4,36 +4,22 @@ This directory contains a dedicated SQLite database for running tests. Using a s
 
 ## Files
 
-- `schema.sql` - Full GTFS database schema (exported from the production database)
 - `testdata.sql` - Test data for all test cases
-- `test.sqlite` - The SQLite database (generated from the SQL files)
+- `test.sqlite` - The SQLite database (generated, see below)
 
-## Updating the Schema
-
-The schema is exported from the production GTFS database. To update it after importing new GTFS data:
-
-```bash
-sqlite3 gtfs-data/sqlite/gtfs.sqlite ".schema" > internal/db/testdata/schema.sql
-```
-
-Then rebuild the test database (see below).
+The schema comes from the importer itself (`internal/gtfsimport/tables.sql` and
+`indexes.sql`), so the tests see the same column types as an imported feed.
+`TestTestDatabaseMatchesImporterSchema` fails when `test.sqlite` is out of date.
 
 ## Rebuilding the Test Database
 
-If you modify the schema or test data SQL files, rebuild the database:
-
-```bash
-rm -f internal/db/testdata/test.sqlite
-sqlite3 internal/db/testdata/test.sqlite < internal/db/testdata/schema.sql
-sqlite3 internal/db/testdata/test.sqlite < internal/db/testdata/testdata.sql
-```
-
-Or as a one-liner from the project root:
+After changing the importer schema or `testdata.sql`, rebuild from the project root:
 
 ```bash
 rm -f internal/db/testdata/test.sqlite && \
-sqlite3 internal/db/testdata/test.sqlite < internal/db/testdata/schema.sql && \
-sqlite3 internal/db/testdata/test.sqlite < internal/db/testdata/testdata.sql
+sqlite3 internal/db/testdata/test.sqlite < internal/gtfsimport/tables.sql && \
+sqlite3 internal/db/testdata/test.sqlite < internal/db/testdata/testdata.sql && \
+sqlite3 internal/db/testdata/test.sqlite < internal/gtfsimport/indexes.sql
 ```
 
 ## Adding New Test Data
@@ -50,17 +36,18 @@ Key tables for testing:
 | `stop_times`     | When trips stop at each station                                   |
 | `calendar`       | Weekly service schedules (which days a service runs)              |
 | `calendar_dates` | Exceptions to the calendar (add/remove service on specific dates) |
-| `shapes`         | Route geometry for map display                                    |
 
 ### 2. Adding a New Station
 
 ```sql
-INSERT INTO stops (stop_id, stop_name, stop_lat, stop_lon, location_type, parent_station) VALUES
-    ('my_station', 'My Test Station', 50.123, 8.456, 1, NULL);
+INSERT INTO stops (stop_id, stop_name, stop_name_fold, stop_lat, stop_lon, location_type, parent_station, station_category) VALUES
+    ('my_station', 'My Test Station', 'my test station', 50.123, 8.456, 1, NULL, 3);
 ```
 
 - `location_type=1` means it's a parent station (required for station queries)
 - `parent_station=NULL` for parent stations, or set to parent ID for platforms
+- `stop_name_fold` is what search matches against: `textfold.Fold(stop_name)` (lowercase, umlauts/ß folded)
+- `station_category` is the dominant transport category the importer computes for parent stations (NULL for platforms)
 
 ### 3. Adding a New Route
 

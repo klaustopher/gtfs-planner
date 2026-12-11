@@ -68,7 +68,7 @@ registration). The database can be inspected and deleted under Settings.
 
 **GTFS importer (`internal/gtfsimport/`):**
 
-- `schema.go` - Lean SQLite schema (the 6 tables db.go reads) + indexes
+- `tables.sql` / `indexes.sql` - Lean SQLite schema (the 6 tables db.go reads) + indexes, embedded by `schema.go`
 - `importer.go` - Streams the GTFS zip and builds the database atomically
 - `normalize.go` - Maps the DELFI/IFOPT station hierarchy onto the gtfs.de model
 - `download.go` - HTTP feed download with progress callback
@@ -170,9 +170,10 @@ download and import). `GTFS_PLANNING_DATA_DIR` overrides the directory and
 
 ## Importer notes
 
-- The importer ships its own lean schema (see `internal/gtfsimport/schema.go`),
-  not the comprehensive npm schema. `internal/db/testdata/schema.sql` is kept
-  only as a reference of the old npm output.
+- The importer ships its own lean schema (`internal/gtfsimport/tables.sql` and
+  `indexes.sql`), not the comprehensive npm schema. The committed test database
+  is built from the same files; after changing them, rebuild `test.sqlite` (see
+  `internal/db/testdata/README.md`) or `TestTestDatabaseMatchesImporterSchema` fails.
 - Both German feeds are supported: gtfs.de (downloadable) and DELFI/opendata-ÖPNV
   (registration-gated, imported via "open local zip"). DELFI's IFOPT station
   hierarchy is normalized onto the gtfs.de model in `normalize.go`.
