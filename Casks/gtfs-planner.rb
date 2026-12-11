@@ -1,6 +1,6 @@
 cask "gtfs-planner" do
-  version "2.0.0"
-  sha256 "6a251d0e1cb468511d965978d93a85a3cf26e99f701f3bdf38ff6f218aba8919"
+  version "2.1.0"
+  sha256 "c920972cf1ade4b2048055b770afb33e889da9941068cd165ca457dbd3875af4"
 
   url "https://github.com/klaustopher/gtfs-planner/releases/download/v#{version}/gtfs-planner_v#{version}_macOS_universal.dmg"
   name "GTFS Planner"
