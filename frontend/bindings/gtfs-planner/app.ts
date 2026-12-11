@@ -129,20 +129,11 @@ export function GetRouteByID(routeID: string): $CancellablePromise<models$0.Rout
 }
 
 /**
- * GetRoutesForStation returns route geometries and all stations for routes serving a station
- */
-export function GetRoutesForStation(stopID: string): $CancellablePromise<models$0.RoutesData | null> {
-    return $Call.ByID(1254667356, stopID).then(($result: any) => {
-        return $$createType8($result);
-    });
-}
-
-/**
  * GetStationDetails returns details about a station including its routes
  */
 export function GetStationDetails(stopID: string): $CancellablePromise<models$0.StationDetails | null> {
     return $Call.ByID(127996989, stopID).then(($result: any) => {
-        return $$createType10($result);
+        return $$createType8($result);
     });
 }
 
@@ -161,7 +152,7 @@ export function GetStops(north: number, south: number, east: number, west: numbe
  */
 export function GetTransportCategories(): $CancellablePromise<number[]> {
     return $Call.ByID(714035808).then(($result: any) => {
-        return $$createType11($result);
+        return $$createType9($result);
     });
 }
 
@@ -171,7 +162,7 @@ export function GetTransportCategories(): $CancellablePromise<number[]> {
  */
 export function GetTripDetails(tripID: string, serviceDate: string): $CancellablePromise<models$0.TripDetails | null> {
     return $Call.ByID(2155713510, tripID, serviceDate).then(($result: any) => {
-        return $$createType13($result);
+        return $$createType11($result);
     });
 }
 
@@ -183,7 +174,7 @@ export function GetTripDetails(tripID: string, serviceDate: string): $Cancellabl
  */
 export function GetUpcomingTripsForStations(stopIDs: string[], datetime: string, limit: number, routeTypes: number[]): $CancellablePromise<models$0.UpcomingTripsData | null> {
     return $Call.ByID(3918419955, stopIDs, datetime, limit, routeTypes).then(($result: any) => {
-        return $$createType15($result);
+        return $$createType13($result);
     });
 }
 
@@ -192,7 +183,7 @@ export function GetUpcomingTripsForStations(stopIDs: string[], datetime: string,
  */
 export function GetUserLocation(): $CancellablePromise<geolocation$0.LocationResult> {
     return $Call.ByID(2406056603).then(($result: any) => {
-        return $$createType16($result);
+        return $$createType14($result);
     });
 }
 
@@ -220,7 +211,7 @@ export function ImportGTFSFromFile(): $CancellablePromise<void> {
  */
 export function LoadJourney(): $CancellablePromise<$models.LoadJourneyResult | null> {
     return $Call.ByID(402068727).then(($result: any) => {
-        return $$createType18($result);
+        return $$createType16($result);
     });
 }
 
@@ -231,7 +222,7 @@ export function LoadJourney(): $CancellablePromise<$models.LoadJourneyResult | n
  */
 export function OpenJourneyFile(filePath: string): $CancellablePromise<$models.LoadJourneyResult | null> {
     return $Call.ByID(2096693129, filePath).then(($result: any) => {
-        return $$createType18($result);
+        return $$createType16($result);
     });
 }
 
@@ -260,15 +251,13 @@ const $$createType3 = models$0.Stop.createFrom;
 const $$createType4 = $Create.Array($$createType3);
 const $$createType5 = models$0.Route.createFrom;
 const $$createType6 = $Create.Nullable($$createType5);
-const $$createType7 = models$0.RoutesData.createFrom;
+const $$createType7 = models$0.StationDetails.createFrom;
 const $$createType8 = $Create.Nullable($$createType7);
-const $$createType9 = models$0.StationDetails.createFrom;
-const $$createType10 = $Create.Nullable($$createType9);
-const $$createType11 = $Create.Array($Create.Any);
-const $$createType12 = models$0.TripDetails.createFrom;
+const $$createType9 = $Create.Array($Create.Any);
+const $$createType10 = models$0.TripDetails.createFrom;
+const $$createType11 = $Create.Nullable($$createType10);
+const $$createType12 = models$0.UpcomingTripsData.createFrom;
 const $$createType13 = $Create.Nullable($$createType12);
-const $$createType14 = models$0.UpcomingTripsData.createFrom;
-const $$createType15 = $Create.Nullable($$createType14);
-const $$createType16 = geolocation$0.LocationResult.createFrom;
-const $$createType17 = $models.LoadJourneyResult.createFrom;
-const $$createType18 = $Create.Nullable($$createType17);
+const $$createType14 = geolocation$0.LocationResult.createFrom;
+const $$createType15 = $models.LoadJourneyResult.createFrom;
+const $$createType16 = $Create.Nullable($$createType15);

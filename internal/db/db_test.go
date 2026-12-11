@@ -171,86 +171,6 @@ func TestGetStationDetailsInvalidID(t *testing.T) {
 	}
 }
 
-func TestGetRoutesForStation(t *testing.T) {
-	db := skipIfNoDatabase(t)
-	defer db.Close()
-
-	// First get some stations to find a valid ID
-	stops, err := db.GetStops(52.6, 52.4, 13.5, 13.3)
-	if err != nil {
-		t.Fatalf("GetStops failed: %v", err)
-	}
-
-	if len(stops) == 0 {
-		t.Skip("No stations found to test with")
-	}
-
-	// Find a station with routes
-	var routesData *RoutesData
-	var testedStation string
-	for _, stop := range stops {
-		data, err := db.GetRoutesForStation(stop.StopID)
-		if err != nil {
-			continue
-		}
-		if len(data.Routes) > 0 {
-			routesData = data
-			testedStation = stop.StopID
-			break
-		}
-	}
-
-	if routesData == nil {
-		t.Skip("No stations with routes found to test with")
-	}
-
-	t.Logf("Station %s has %d routes and %d stations along those routes",
-		testedStation, len(routesData.Routes), len(routesData.Stations))
-
-	// Verify route geometry data
-	for i, route := range routesData.Routes {
-		if route.RouteID == "" {
-			t.Errorf("Route %d: ID should not be empty", i)
-		}
-		if len(route.Coordinates) == 0 {
-			t.Errorf("Route %d: should have coordinates", i)
-		}
-		for j, coord := range route.Coordinates {
-			if coord.Lat < -90 || coord.Lat > 90 {
-				t.Errorf("Route %d, coord %d: invalid latitude %f", i, j, coord.Lat)
-			}
-			if coord.Lon < -180 || coord.Lon > 180 {
-				t.Errorf("Route %d, coord %d: invalid longitude %f", i, j, coord.Lon)
-			}
-		}
-	}
-
-	// Verify stations data
-	for i, station := range routesData.Stations {
-		if station.StopID == "" {
-			t.Errorf("Station %d: ID should not be empty", i)
-		}
-		if station.StopName == "" {
-			t.Errorf("Station %d: name should not be empty", i)
-		}
-	}
-}
-
-func TestGetRoutesForStationInvalidID(t *testing.T) {
-	db := skipIfNoDatabase(t)
-	defer db.Close()
-
-	data, err := db.GetRoutesForStation("nonexistent-station-id")
-	if err != nil {
-		t.Fatalf("GetRoutesForStation failed: %v", err)
-	}
-
-	// Should return empty data, not an error
-	if len(data.Routes) != 0 || len(data.Stations) != 0 {
-		t.Error("Expected empty routes and stations for nonexistent station")
-	}
-}
-
 func TestSearchStations(t *testing.T) {
 	db := skipIfNoDatabase(t)
 	defer db.Close()
@@ -282,9 +202,6 @@ func TestSearchStations(t *testing.T) {
 		}
 	}
 }
-
-// RoutesData is a type alias for testing
-type RoutesData = models.RoutesData
 
 func TestGetUpcomingTrips(t *testing.T) {
 	db := skipIfNoDatabase(t)

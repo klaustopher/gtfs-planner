@@ -80,7 +80,6 @@ registration). The database can be inspected and deleted under Settings.
 // Read queries
 GetStops(n, s, e, w float64)               // Stations in bounding box
 GetStationDetails(stopID string)           // Station info + routes
-GetRoutesForStation(stopID string)         // Route geometries
 SearchStations(query string, limit int)    // Station search
 GetUpcomingTripsForStations(ids, dt, ...)  // Upcoming departures
 GetTripDetails(tripID, serviceDate)        // Full trip itinerary
@@ -107,7 +106,6 @@ GetAppVersion()                            // Settings: released version
 
 - `useStops.ts` - Fetches stations in viewport (debounced)
 - `useTrips.ts` - Fetches upcoming trips for selected station
-- `useRoutes.ts` - Fetches route geometries
 
 **Wails JS Bindings:** Auto-generated (committed) under `frontend/bindings/`:
 methods in `bindings/gtfs-planner/app.ts`, Go models in
